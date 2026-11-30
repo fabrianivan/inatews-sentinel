@@ -39,6 +39,9 @@ const AUTHORITIES = [
  * comes from, how fresh it is, and that none of it is an official warning.
  */
 export default function SourcePanel({ feeds }: SourcePanelProps) {
+  // The situation summary is the dashboard's own text drawn from the sources below, not a
+  // source of its own; it is not listed here.
+  const sources = feeds.filter((feed) => feed.key !== 'ai');
   return (
     <section id="sumber-data" aria-labelledby="sumber-data-title" className="@container matte-card p-4 @xl:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -56,7 +59,7 @@ export default function SourcePanel({ feeds }: SourcePanelProps) {
       <div className="mt-4 grid gap-5 @4xl:grid-cols-[1.6fr_1fr]">
         {/* Phone: one stacked entry per source. The table needs more width than a phone has. */}
         <ul className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] @xl:hidden">
-          {feeds.map((feed) => (
+          {sources.map((feed) => (
             <li key={feed.key} className="py-3">
               <div className="flex items-center justify-between gap-3">
                 <span className="t-body font-semibold">
@@ -108,7 +111,7 @@ export default function SourcePanel({ feeds }: SourcePanelProps) {
               </tr>
             </thead>
             <tbody>
-              {feeds.map((feed) => (
+              {sources.map((feed) => (
                 <tr key={feed.key} className="border-b border-[var(--border-hairline)] align-top last:border-b-0">
                   <th scope="row" className="t-body py-2.5 pr-3 font-semibold">
                     {feed.href ? (
