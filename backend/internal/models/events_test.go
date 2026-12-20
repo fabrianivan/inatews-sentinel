@@ -153,4 +153,3 @@ func TestTsunamiScenarioJSON(t *testing.T) {
 		t.Errorf("Unexpected AffectedZones: %v", ts2.AffectedZones)
 	}
 }
-

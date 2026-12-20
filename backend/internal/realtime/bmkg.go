@@ -159,7 +159,7 @@ func convertBMKGToSeismicEvent(g BMKGGempaDetail) (*models.SeismicEvent, string)
 		t = time.Now()
 	}
 
-	mmi := int(mag * 1.5 - depth*0.015)
+	mmi := int(mag*1.5 - depth*0.015)
 	if mmi < 1 {
 		mmi = 1
 	}

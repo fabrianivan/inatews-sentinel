@@ -23,12 +23,12 @@ type Config struct {
 	GeminiAPIKey string
 
 	// AWS Bedrock
-	AWSRegion         string
-	AWSAccessKeyID    string
+	AWSRegion          string
+	AWSAccessKeyID     string
 	AWSSecretAccessKey string
-	AWSSessionToken   string
-	AWSBedrockModelID string
-	AIProvider        string // "gemini", "bedrock", or "auto"
+	AWSSessionToken    string
+	AWSBedrockModelID  string
+	AIProvider         string // "gemini", "bedrock", or "auto"
 
 	// Server
 	ServerPort string

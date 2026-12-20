@@ -15,11 +15,11 @@ import (
 
 // Consumer wraps the Confluent Kafka consumer for Flink output topics
 type Consumer struct {
-	consumer    *ckafka.Consumer
-	cfg         *config.Config
-	onActivity  func(models.ActivityIndex)
-	onAlert     func(models.CorrelatedAlert)
-	onTsunami   func(models.TsunamiScenario)
+	consumer   *ckafka.Consumer
+	cfg        *config.Config
+	onActivity func(models.ActivityIndex)
+	onAlert    func(models.CorrelatedAlert)
+	onTsunami  func(models.TsunamiScenario)
 }
 
 // ConsumerCallbacks holds callback functions for consumed messages
@@ -52,6 +52,7 @@ func NewConsumer(cfg *config.Config, callbacks ConsumerCallbacks) (*Consumer, er
 	topics := config.AllOutputTopics()
 	err = c.SubscribeTopics(topics, nil)
 	if err != nil {
+		c.Close()
 		return nil, fmt.Errorf("failed to subscribe to topics: %w", err)
 	}
 

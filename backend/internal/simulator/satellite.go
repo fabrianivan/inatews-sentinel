@@ -30,7 +30,7 @@ func (s *Simulator) generateSatelliteEvents(ctx context.Context) {
 				// Coseismic deformation during/after mainshock
 				displacement = (phase.ActivityLevel / 100.0) * (50.0 + rand.Float64()*120.0) // cm
 				deformation = displacement * 0.1
-				slip = (phase.ActivityLevel / 100.0) * (2.0 + rand.Float64()*6.0)            // meters
+				slip = (phase.ActivityLevel / 100.0) * (2.0 + rand.Float64()*6.0) // meters
 			} else {
 				displacement = rand.Float64() * 0.8
 				deformation = rand.Float64() * 0.2
