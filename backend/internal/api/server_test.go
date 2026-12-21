@@ -17,10 +17,10 @@ type mockSimulator struct{}
 
 func (m *mockSimulator) TriggerMegathrustScenario(id string) {}
 func (m *mockSimulator) TriggerVolcanicEscalation()          {}
-func (m *mockSimulator) TriggerTsunami()                    {}
+func (m *mockSimulator) TriggerTsunami()                     {}
 func (m *mockSimulator) TriggerReal2018Disaster()            {}
-func (m *mockSimulator) Reset()                             {}
-func (m *mockSimulator) GetStatus() models.SystemStatus     { return models.SystemStatus{} }
+func (m *mockSimulator) Reset()                              {}
+func (m *mockSimulator) GetStatus() models.SystemStatus      { return models.SystemStatus{} }
 
 func setupTestServer(t *testing.T) *Server {
 	h := hub.NewSSEHub()

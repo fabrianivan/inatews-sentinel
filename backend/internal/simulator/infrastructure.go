@@ -11,11 +11,11 @@ import (
 )
 
 type facility struct {
-	id       string
-	name     string
-	facType  string
-	lat      float64
-	lon      float64
+	id      string
+	name    string
+	facType string
+	lat     float64
+	lon     float64
 }
 
 var criticalFacilities = []facility{

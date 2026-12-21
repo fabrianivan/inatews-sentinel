@@ -9,8 +9,8 @@ import (
 
 // SSEHub manages Server-Sent Events broadcast to connected clients
 type SSEHub struct {
-	clients    map[string]map[chan string]bool // event type -> set of channels
-	mu         sync.RWMutex
+	clients map[string]map[chan string]bool // event type -> set of channels
+	mu      sync.RWMutex
 }
 
 // NewSSEHub creates a new SSE broadcast hub

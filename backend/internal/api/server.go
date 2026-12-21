@@ -24,22 +24,22 @@ import (
 
 // Server is the main API server
 type Server struct {
-	router      *gin.Engine
-	hub         *hub.SSEHub
-	sim         Simulator
-	ingestor    *realtime.Ingestor
-	pm          *ai.ProviderManager
-	agent       *agent.StreamingDataAgent
-	port        string
-	corsOrigin  string
+	router     *gin.Engine
+	hub        *hub.SSEHub
+	sim        Simulator
+	ingestor   *realtime.Ingestor
+	pm         *ai.ProviderManager
+	agent      *agent.StreamingDataAgent
+	port       string
+	corsOrigin string
 
 	// State tracking for AI analysis triggers
-	lastAITrigger    time.Time
-	aiTriggerMu      sync.Mutex
-	recentEvents     []string
-	recentEventsMu   sync.Mutex
-	latestAI         *models.AIAnalysis
-	latestAIMu       sync.RWMutex
+	lastAITrigger  time.Time
+	aiTriggerMu    sync.Mutex
+	recentEvents   []string
+	recentEventsMu sync.Mutex
+	latestAI       *models.AIAnalysis
+	latestAIMu     sync.RWMutex
 }
 
 // Simulator defines the interface for the event simulator
@@ -257,8 +257,8 @@ func (s *Server) handleVolcanicEscalation(c *gin.Context) {
 				ThermalTrend:      "INCREASING",
 				TrendDirection:    "RAPIDLY INCREASING",
 				EarthquakeCount:   int(t.activity / 8),
-				AvgMagnitude:      1.5 + (t.activity / 100) * 2.0,
-				MaxMagnitude:      2.5 + (t.activity / 100) * 1.5,
+				AvgMagnitude:      1.5 + (t.activity/100)*2.0,
+				MaxMagnitude:      2.5 + (t.activity/100)*1.5,
 				Timestamp:         time.Now(),
 			}
 			s.TriggerAIAnalysis(idx)
@@ -418,7 +418,7 @@ func (s *Server) handleRecentBMKG(c *gin.Context) {
 	}
 	c.JSON(http.StatusOK, gin.H{
 		"recent_bmkg": s.ingestor.GetRecentBMKG(),
-		"timestamp":    time.Now(),
+		"timestamp":   time.Now(),
 	})
 }
 
@@ -594,10 +594,10 @@ func (s *Server) handleSetAIProvider(c *gin.Context) {
 
 	log.Printf("[INFO] Switched active AI provider to: %s (%s)", s.pm.ActiveName(), s.pm.GetModelName())
 	c.JSON(http.StatusOK, gin.H{
-		"status":   "ok",
-		"active":   s.pm.ActiveName(),
-		"model":    s.pm.GetModelName(),
-		"message":  fmt.Sprintf("AI provider switched to %s", s.pm.ActiveName()),
+		"status":  "ok",
+		"active":  s.pm.ActiveName(),
+		"model":   s.pm.GetModelName(),
+		"message": fmt.Sprintf("AI provider switched to %s", s.pm.ActiveName()),
 	})
 }
 

@@ -26,7 +26,7 @@ type AgentAction struct {
 // AgentThought represents a reasoning step emitted by the streaming data agent
 type AgentThought struct {
 	CycleID   int64     `json:"cycle_id"`
-	Phase     string    `json:"phase"`    // "OBSERVE", "ORIENT", "DECIDE", "ACT"
+	Phase     string    `json:"phase"` // "OBSERVE", "ORIENT", "DECIDE", "ACT"
 	Message   string    `json:"message"`
 	Severity  string    `json:"severity"` // "NORMAL", "HIGH", "CRITICAL"
 	Timestamp time.Time `json:"timestamp"`
@@ -58,13 +58,13 @@ type StreamingDataAgent struct {
 	currentRisk     string
 
 	// Working memory
-	latestSeismic   *models.SeismicEvent
-	latestActivity  *models.ActivityIndex
-	latestAlert     *models.CorrelatedAlert
-	latestTsunami   *models.TsunamiScenario
-	recentThoughts  []AgentThought
-	recentActions   []AgentAction
-	evaluatedKeys   map[string]bool
+	latestSeismic  *models.SeismicEvent
+	latestActivity *models.ActivityIndex
+	latestAlert    *models.CorrelatedAlert
+	latestTsunami  *models.TsunamiScenario
+	recentThoughts []AgentThought
+	recentActions  []AgentAction
+	evaluatedKeys  map[string]bool
 
 	stopCh chan struct{}
 }

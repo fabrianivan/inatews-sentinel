@@ -25,17 +25,17 @@ const (
 
 // MegathrustScenario defines a megathrust earthquake simulation scenario
 type MegathrustScenario struct {
-	ID          string
-	Name        string
-	FaultZone   string
-	Magnitude   float64
-	Depth       float64
-	EpicenterLat float64
-	EpicenterLon float64
-	AffectedAreas []string
+	ID               string
+	Name             string
+	FaultZone        string
+	Magnitude        float64
+	Depth            float64
+	EpicenterLat     float64
+	EpicenterLon     float64
+	AffectedAreas    []string
 	TsunamiMaxHeight float64
-	TsunamiZones []string
-	TsunamiActions []string
+	TsunamiZones     []string
+	TsunamiActions   []string
 }
 
 // LifecyclePhase describes the current autonomous simulation phase
@@ -43,34 +43,34 @@ type LifecyclePhase = models.LifecyclePhase
 
 // Simulator orchestrates event generation across all domains
 type Simulator struct {
-	producer  *kafka.Producer
-	hub       *hub.SSEHub
-	mode      SimulationMode
-	mu        sync.RWMutex
-	cancel    context.CancelFunc
+	producer *kafka.Producer
+	hub      *hub.SSEHub
+	mode     SimulationMode
+	mu       sync.RWMutex
+	cancel   context.CancelFunc
 
 	// Current computed state
 	currentActivity float64
 	trendDirection  string
 
 	// Autonomous lifecycle state
-	currentPhase        LifecyclePhase
-	currentScenario     *MegathrustScenario
-	currentScenarioIdx  int
-	onTriggerAnalysis   func(models.ActivityIndex)
-	isDrillActive       bool
+	currentPhase       LifecyclePhase
+	currentScenario    *MegathrustScenario
+	currentScenarioIdx int
+	onTriggerAnalysis  func(models.ActivityIndex)
+	isDrillActive      bool
 }
 
 var scenarios = []MegathrustScenario{
 	{
-		ID:          "sunda-strait",
-		Name:        "MEGATHRUST SELAT SUNDA",
-		FaultZone:   "Sunda Strait Subduction",
-		Magnitude:   8.2,
-		Depth:       25.0,
-		EpicenterLat: -6.8,
-		EpicenterLon: 105.2,
-		AffectedAreas: []string{"Banten", "Lampung", "West Java"},
+		ID:               "sunda-strait",
+		Name:             "MEGATHRUST SELAT SUNDA",
+		FaultZone:        "Sunda Strait Subduction",
+		Magnitude:        8.2,
+		Depth:            25.0,
+		EpicenterLat:     -6.8,
+		EpicenterLon:     105.2,
+		AffectedAreas:    []string{"Banten", "Lampung", "West Java"},
 		TsunamiMaxHeight: 12.0,
 		TsunamiZones: []string{
 			"Zona A — Pesisir Anyer & Carita (Gelombang: 8.2m, ETA: 18 menit)",
@@ -86,14 +86,14 @@ var scenarios = []MegathrustScenario{
 		},
 	},
 	{
-		ID:          "south-java",
-		Name:        "MEGATHRUST SELATAN JAWA",
-		FaultZone:   "Java Trench Subduction",
-		Magnitude:   8.8,
-		Depth:       15.0,
-		EpicenterLat: -9.1,
-		EpicenterLon: 109.5,
-		AffectedAreas: []string{"Central Java", "Yogyakarta", "East Java"},
+		ID:               "south-java",
+		Name:             "MEGATHRUST SELATAN JAWA",
+		FaultZone:        "Java Trench Subduction",
+		Magnitude:        8.8,
+		Depth:            15.0,
+		EpicenterLat:     -9.1,
+		EpicenterLon:     109.5,
+		AffectedAreas:    []string{"Central Java", "Yogyakarta", "East Java"},
 		TsunamiMaxHeight: 20.0,
 		TsunamiZones: []string{
 			"Zona A — Cilacap & Pangandaran (Gelombang: 15.2m, ETA: 22 menit)",
@@ -109,14 +109,14 @@ var scenarios = []MegathrustScenario{
 		},
 	},
 	{
-		ID:          "mentawai",
-		Name:        "MEGATHRUST MENTAWAI-SIBERUT",
-		FaultZone:   "Sunda Megathrust (Mentawai Segment)",
-		Magnitude:   9.0,
-		Depth:       12.0,
-		EpicenterLat: -2.5,
-		EpicenterLon: 99.8,
-		AffectedAreas: []string{"West Sumatra", "Mentawai Islands", "Bengkulu"},
+		ID:               "mentawai",
+		Name:             "MEGATHRUST MENTAWAI-SIBERUT",
+		FaultZone:        "Sunda Megathrust (Mentawai Segment)",
+		Magnitude:        9.0,
+		Depth:            12.0,
+		EpicenterLat:     -2.5,
+		EpicenterLon:     99.8,
+		AffectedAreas:    []string{"West Sumatra", "Mentawai Islands", "Bengkulu"},
 		TsunamiMaxHeight: 25.0,
 		TsunamiZones: []string{
 			"Zona A — Kota Padang (Gelombang: 18.5m, ETA: 20 menit)",
@@ -132,14 +132,14 @@ var scenarios = []MegathrustScenario{
 		},
 	},
 	{
-		ID:          "palu-koro",
-		Name:        "MEGATHRUST SULAWESI-PALU",
-		FaultZone:   "Palu-Koro Strike-Slip Fault",
-		Magnitude:   7.5,
-		Depth:       10.0,
-		EpicenterLat: -0.18,
-		EpicenterLon: 119.85,
-		AffectedAreas: []string{"Palu", "Donggala", "Sigi", "Parigi"},
+		ID:               "palu-koro",
+		Name:             "MEGATHRUST SULAWESI-PALU",
+		FaultZone:        "Palu-Koro Strike-Slip Fault",
+		Magnitude:        7.5,
+		Depth:            10.0,
+		EpicenterLat:     -0.18,
+		EpicenterLon:     119.85,
+		AffectedAreas:    []string{"Palu", "Donggala", "Sigi", "Parigi"},
 		TsunamiMaxHeight: 11.0,
 		TsunamiZones: []string{
 			"Zona A — Teluk Palu (Gelombang: 9.8m, Tipe: Submarine Landslide Tsunami)",
@@ -160,12 +160,12 @@ var scenarios = []MegathrustScenario{
 func NewSimulator(producer *kafka.Producer, h *hub.SSEHub) *Simulator {
 	sc := &scenarios[0]
 	return &Simulator{
-		producer:        producer,
-		hub:             h,
-		mode:            ModeNormal,
-		currentActivity: 12.0 + rand.Float64()*5.0,
-		trendDirection:  "STABLE",
-		currentScenario: sc,
+		producer:           producer,
+		hub:                h,
+		mode:               ModeNormal,
+		currentActivity:    12.0 + rand.Float64()*5.0,
+		trendDirection:     "STABLE",
+		currentScenario:    sc,
 		currentScenarioIdx: 0,
 		currentPhase: LifecyclePhase{
 			PhaseNumber:   1,

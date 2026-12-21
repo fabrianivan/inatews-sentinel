@@ -306,7 +306,6 @@ Focus on safety, evacuation procedures, wave arrival calculations, and structura
 	}, nil
 }
 
-
 func (g *GeminiAnalyzer) fallbackCopilot(question string) string {
 	q := strings.ToLower(question)
 	if strings.Contains(q, "tsunami") || strings.Contains(q, "gelombang") {
